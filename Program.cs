@@ -37,8 +37,8 @@ builder.Services.AddRateLimiter(options =>
 });
 
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
-    options.UseSqlite(
-        builder.Configuration.GetConnectionString("Portfolio") ?? "Data Source=portfolio.db"));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("Portfolio") ?? "Server=db87859.public.databaseasp.net;Database=db87859;User Id=db87859;Password=7Fx+@5Nt6b?J;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"));
 
 builder.Services.AddScoped<IContentService, ContentService>();
 builder.Services.AddScoped<ISettingsService, SettingsService>();
