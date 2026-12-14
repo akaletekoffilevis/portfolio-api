@@ -88,7 +88,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-    ?? ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174"];
+    ?? [
+        "http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174",
+        "https://akaletekoffilevis.vercel.app", "https://akalete-admin.vercel.app",
+    ];
 
 builder.Services.AddCors(options => options.AddPolicy("Frontends", policy =>
     policy.WithOrigins(allowedOrigins)
